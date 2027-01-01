@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ピンセット耳掃除</title>
+  <meta name="claude:search" content="本物みたいな3Dの耳の中を、ピンセットで進んで耳垢を取るゲーム。長押しで奥へ進み、耳垢をつかんで、ゆっくり引っぱって取る。壁に触るとアウト。イライラ棒のような耳かきゲーム。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2a0f0c">
+  <meta name="description" content="ピンセットで耳垢をゆっくり引っぱって取るゲームです。">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-scene="title">
+  <!-- 耳の中と ピンセットと 耳垢は ぜんぶ この canvas に かく（WebGL） -->
+  <canvas id="cv" role="img" aria-label="耳の中とピンセット"></canvas>
+  <div id="flash"></div>
+
+  <section id="title">
+    <h1><span>ピンセット</span><span>耳掃除</span></h1>
+    <div><button id="go" class="big" type="button">はじめる</button><div id="levels" aria-label="レベルを選ぶ"></div></div>
+  </section>
+
+  <!-- あそぶ 画面 -->
+  <section id="hud"><b id="lv"></b><b id="left"></b></section>
+  <p id="hint" role="status"></p>
+  <div id="gauge" hidden><span>引っぱる速さ</span><div><i></i></div></div>
+
+  <!-- アウトと クリア -->
+  <section id="end" hidden>
+    <h2 id="endT"></h2><p id="endP"></p>
+    <div><button id="again" class="big" type="button">もう一回</button><button id="next" class="big" type="button">次の耳へ</button><button id="home" class="chip" type="button">最初の画面</button></div>
+  </section>
+
+  <button id="mute" class="chip" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</main>
+<script src="mimi.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
